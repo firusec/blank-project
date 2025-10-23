@@ -6,9 +6,7 @@ from flask import Flask, render_template, request, redirect, url_for, flash
 from app import mail_server as ms
 from app import config as cfg
 
-# Point Flask at the root-level templates directory
-TEMPLATES_DIR = os.path.join(os.path.dirname(__file__), "..", "templates")
-app = Flask(__name__, template_folder=TEMPLATES_DIR)
+app = Flask(__name__)
 app.secret_key = os.getenv("APP_SECRET_KEY", "change-me")
 
 
