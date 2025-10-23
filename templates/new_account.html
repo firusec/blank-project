@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <div class="card-body">
+      <h2 class="h5 mb-3">Create New Email Account</h2>
+      <form action="/accounts" method="post" class="row g-3">
+        <div class="col-12">
+          <label for="username" class="form-label">Username</label>
+          <div class="input-group">
+            <input type="text" class="form-control" id="username" name="username" placeholder="e.g. alice" required>
+            <span class="input-group-text">@{{ domain }}</span>
+          </div>
+          <div class="form-text">Allowed: letters, numbers, dot, dash, underscore.</div>
+        </div>
+        <div class="col-12">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" class="form-control" id="password" name="password" required>
+        </div>
+        <div class="col-12">
+          <label for="quota_mb" class="form-label">Storage Quota (MB, optional)</label>
+          <input type="number" class="form-control" id="quota_mb" name="quota_mb" min="1" step="1" placeholder="e.g. 1024">
+          <div class="form-text">Leave empty for no explicit quota rule.</div>
+        </div>
+        <div class="col-12 d-flex gap-2">
+          <button type="submit" class="btn btn-primary">Create Account</button>
+          <a href="/accounts" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
